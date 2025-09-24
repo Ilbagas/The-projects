@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+             targetNamespace="http://bpmn.io/schema/bpmn">
+  <process id="MyProcess" isExecutable="true">
+    <startEvent id="StartEvent" name="Start Event"/>
+    <task id="Task1" name="Task 1"/>
+    <exclusiveGateway id="Gateway" name="Decision"/>
+    <task id="Task2" name="Task 2"/>
+    <endEvent id="EndEvent" name="End Event"/>
+    <sequenceFlow id="Flow1" sourceRef="StartEvent" targetRef="Task1"/>
+    <sequenceFlow id="Flow2" sourceRef="Task1" targetRef="Gateway"/>
+    <sequenceFlow id="Flow3" sourceRef="Gateway" targetRef="Task2"/>
+    <sequenceFlow id="Flow4" sourceRef="Task2" targetRef="EndEvent"/>
+  </process>
+</definitions>

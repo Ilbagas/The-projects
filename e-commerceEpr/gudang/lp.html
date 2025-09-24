@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoKu - Belanja Online Terpercaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00bcd4;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.02);
+        }
+        
+        .logo i {
+            margin-right: 8px;
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #00bcd4;
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.2);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-btn:hover {
+            background-color: #0097a7;
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-icon {
+            position: relative;
+            color: #555;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .nav-icon:hover {
+            color: #00bcd4;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ffeb3b;
+            color: #333;
+            font-size: 10px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .payment-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #f44336;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: relative;
+        }
+        
+        .profile-btn {
+            background: none;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .profile-btn:hover {
+            border-color: #00bcd4;
+            color: #00bcd4;
+            background-color: rgba(0, 188, 212, 0.05);
+        }
+        
+        .profile-btn i {
+            font-size: 18px;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 320px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            overflow: hidden;
+        }
+        
+        .profile-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .dropdown-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .dropdown-user-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .dropdown-user-info p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .dropdown-body {
+            padding: 20px;
+        }
+        
+        .user-detail {
+            margin-bottom: 15px;
+        }
+        
+        .user-detail:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .detail-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .dropdown-footer {
+            padding: 15px 20px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+        }
+        
+        .dropdown-btn {
+            background: none;
+            border: none;
+            color: #00bcd4;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .dropdown-btn:hover {
+            color: #0097a7;
+        }
+        
+        .dropdown-btn.logout {
+            color: #f44336;
+        }
+        
+        .dropdown-btn.logout:hover {
+            color: #d32f2f;
+        }
+        
+        /* Poster Slider */
+        .poster-slider {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .slide-text {
+            flex: 1;
+        }
+        
+        .slide-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .slide-description {
+            font-size: 16px;
+            max-width: 600px;
+        }
+        
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 10;
+        }
+        
+        .slider-btn {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: #333;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+        
+        .slider-btn:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .slider-indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .indicator.active {
+            background-color: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+        
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-modal.active {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .cart-close:hover {
+            color: #333;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .cart-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #00bcd4;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #e0e0e0;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .quantity-value {
+            margin: 0 15px;
+            font-weight: 500;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .cart-empty i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .cart-checkout {
+            width: 100%;
+            background-color: #ffeb3b;
+            color: #333;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cart-checkout:hover {
+            background-color: #ffd600;
+        }
+        
+        /* Payment Modal (Belum Bayar) */
+        .payment-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .payment-modal.active {
+            right: 0;
+        }
+        
+        .payment-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .payment-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .payment-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .payment-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .payment-close:hover {
+            color: #ffcccc;
+        }
+        
+        .payment-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .payment-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+        
+        .payment-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .payment-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        
+        .payment-item-details {
+            flex: 1;
+        }
+        
+        .payment-item-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .payment-item-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f44336;
+            margin-bottom: 10px;
+        }
+        
+        .payment-item-status {
+            display: inline-block;
+            padding: 4px 8px;
+            background-color: #ffebee;
+            color: #f44336;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .payment-item-date {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .payment-item-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-pay {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .btn-pay:hover {
+            background-color: #d32f2f;
+        }
+        
+        .btn-cancel {
+            background-color: transparent;
+            color: #666;
+            border: 1px solid #e0e0e0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-cancel:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .payment-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .payment-empty i {
+            font-size: 48px;
+            color: #f44336;
+            margin-bottom: 15px;
+        }
+        
+        .payment-footer {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .payment-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .payment-checkout {
+            width: 100%;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-checkout:hover {
+            background-color: #d32f2f;
+        }
+        
+        /* Categories Section */
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .categories {
+            margin-bottom: 40px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+            padding: 15px;
+            border-radius: 12px;
+        }
+        
+        .category-item.animate {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        .category-item:hover {
+            transform: translateY(-5px);
+            background-color: rgba(0, 188, 212, 0.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            color: #00bcd4;
+            font-size: 32px;
+            transition: all 0.3s;
+        }
+        
+        .category-item:hover .category-icon {
+            background-color: #00bcd4;
+            color: white;
+        }
+        
+        .category-name {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        /* Products Section */
+        .products {
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .section-header.animate {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        .section-link {
+            color: #00bcd4;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .section-link:hover {
+            transform: translateX(3px);
+        }
+        
+        .section-link i {
+            margin-left: 5px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .product-card.animate {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.03);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 48px;
+        }
+        
+        .product-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00bcd4;
+            margin-bottom: 12px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background-color: #ffeb3b;
+            color: #333;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ffd600;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 235, 59, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #0097a7;
+        }
+        
+        .btn-cart {
+            background-color: transparent;
+            color: #00bcd4;
+            border: 1px solid #00bcd4;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-cart:hover {
+            background-color: #00bcd4;
+            color: white;
+        }
+        
+        /* About Us Section */
+        .about-us {
+            background-color: #f9f9f9;
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .about-content.animate {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .about-text {
+            max-width: 60%;
+        }
+        
+        .about-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .about-description {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .about-btn {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        
+        .about-btn:hover {
+            background-color: white;
+            color: #00bcd4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        .about-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 16px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #f5f5f5;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .footer-column.animate {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        .footer-column:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        
+        .footer-column:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .footer-column:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        
+        .footer-column:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: #00bcd4;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #666;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar-content {
+                flex-wrap: wrap;
+            }
+            
+            .search-container {
+                order: 3;
+                flex-basis: 100%;
+                margin: 15px 0 0;
+            }
+            
+            .profile-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            
+            .profile-btn span {
+                display: none;
+            }
+            
+            .dropdown-menu {
+                width: 280px;
+                right: -10px;
+            }
+            
+            .dropdown-header {
+                padding: 15px;
+            }
+            
+            .dropdown-avatar {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .dropdown-user-info h3 {
+                font-size: 16px;
+            }
+            
+            .dropdown-user-info p {
+                font-size: 12px;
+            }
+            
+            .dropdown-body {
+                padding: 15px;
+            }
+            
+            .dropdown-footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .poster-slider {
+                height: 250px;
+            }
+            
+            .slide-title {
+                font-size: 20px;
+            }
+            
+            .slide-description {
+                font-size: 14px;
+            }
+            
+            .slide-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .slide-content .btn-primary {
+                margin-top: 15px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .about-text {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .about-image {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .about-btn {
+                margin-top: 20px;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .cart-modal, .payment-modal {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-store"></i> TokoKu
+                </a>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Cari produk, merek, atau kategori">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="nav-icons">
+                    <div class="nav-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="nav-icon" id="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                        <span class="payment-badge">2</span>
+                    </div>
+                    <div class="nav-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Profil Saya</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-header">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Profile" class="dropdown-avatar">
+                                <div class="dropdown-user-info">
+                                    <h3>John Doe</h3>
+                                    <p>john.doe@example.com</p>
+                                </div>
+                            </div>
+                            <div class="dropdown-body">
+                                <div class="user-detail">
+                                    <span class="detail-label">No. Telepon</span>
+                                    <span class="detail-value">08123456789</span>
+                                </div>
+                                <div class="user-detail">
+                                    <span class="detail-label">Alamat</span>
+                                    <span class="detail-value">Jl. Contoh No. 123, Jakarta Selatan</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-footer">
+                                <button class="dropdown-btn">
+                                    <i class="fas fa-edit"></i> Edit Profil
+                                </button>
+                                <button class="dropdown-btn logout">
+                                    <i class="fas fa-sign-out-alt"></i> Keluar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Poster Slider -->
+    <section class="poster-slider">
+        <div class="slider-container">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3 class="slide-title">Promo Elektronik Terbaru</h3>
+                        <p class="slide-description">Dapatkan diskon hingga 50% untuk semua produk elektronik pilihan</p>
+                    </div>
+                    <a href="#" class="btn-primary">Belanja Sekarang</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3 class="slide-title">Fashion Week Special</h3>
+                        <p class="slide-description">Koleksi terbaru dengan diskon hingga 40% untuk item fashion pilihan</p>
+                    </div>
+                    <a href="#" class="btn-primary">Belanja Sekarang</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3 class="slide-title">Home & Living Sale</h3>
+                        <p class="slide-description">Percantik rumah Anda dengan produk dekorasi berkualitas harga terjangkau</p>
+                    </div>
+                    <a href="#" class="btn-primary">Belanja Sekarang</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3 class="slide-title">Sports & Outdoor</h3>
+                        <p class="slide-description">Perlengkapan olahraga dan outdoor dengan kualitas terbaik</p>
+                    </div>
+                    <a href="#" class="btn-primary">Belanja Sekarang</a>
+                </div>
+            </div>
+            
+            <div class="slider-nav">
+                <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="slider-indicators">
+                <div class="indicator active" data-slide="0"></div>
+                <div class="indicator" data-slide="1"></div>
+                <div class="indicator" data-slide="2"></div>
+                <div class="indicator" data-slide="3"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Cart Modal -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3 class="cart-title">Keranjang Belanja</h3>
+            <button class="cart-close" id="cart-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch" class="cart-item-image">
+                <div class="cart-item-details">
+                    <h4 class="cart-item-name">Smartwatch Premium dengan Fitur Kesehatan Lengkap</h4>
+                    <div class="cart-item-price">Rp 1.299.000</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="quantity-value">1</span>
+                        <button class="quantity-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Headphone" class="cart-item-image">
+                <div class="cart-item-details">
+                    <h4 class="cart-item-name">Headphone Wireless Noise Cancelling</h4>
+                    <div class="cart-item-price">Rp 899.000</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="quantity-value">2</span>
+                        <button class="quantity-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Sepatu" class="cart-item-image">
+                <div class="cart-item-details">
+                    <h4 class="cart-item-name">Sepatu Sneakers Casual Premium</h4>
+                    <div class="cart-item-price">Rp 549.000</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="quantity-value">1</span>
+                        <button class="quantity-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">Rp 3.646.000</span>
+            </div>
+            <button class="cart-checkout">Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Payment Modal (Belum Bayar) -->
+    <div class="payment-overlay" id="payment-overlay"></div>
+    <div class="payment-modal" id="payment-modal">
+        <div class="payment-header">
+            <h3 class="payment-title">Pesanan Belum Dibayar</h3>
+            <button class="payment-close" id="payment-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="payment-items" id="payment-items">
+            <div class="payment-item">
+                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Laptop" class="payment-item-image">
+                <div class="payment-item-details">
+                    <h4 class="payment-item-name">Laptop Gaming 15" dengan RTX 3060</h4>
+                    <div class="payment-item-price">Rp 15.999.000</div>
+                    <span class="payment-item-status">Menunggu Pembayaran</span>
+                    <div class="payment-item-date">Pesanan: #TRX-20231115-001 | Tanggal: 15 Nov 2023</div>
+                    <div class="payment-item-actions">
+                        <button class="btn-pay">Bayar Sekarang</button>
+                        <button class="btn-cancel">Batalkan</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-item">
+                <img src="https://images.unsplash.com/photo-1539683250351-1e5e820955d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Kamera" class="payment-item-image">
+                <div class="payment-item-details">
+                    <h4 class="payment-item-name">Kamera DSLR Professional Kit</h4>
+                    <div class="payment-item-price">Rp 8.799.000</div>
+                    <span class="payment-item-status">Menunggu Pembayaran</span>
+                    <div class="payment-item-date">Pesanan: #TRX-20231114-023 | Tanggal: 14 Nov 2023</div>
+                    <div class="payment-item-actions">
+                        <button class="btn-pay">Bayar Sekarang</button>
+                        <button class="btn-cancel">Batalkan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="payment-footer">
+            <div class="payment-total">
+                <span>Total:</span>
+                <span id="payment-total">Rp 24.798.000</span>
+            </div>
+            <button class="payment-checkout">Bayar Semua Pesanan</button>
+        </div>
+    </div>
+    
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Kategori Produk</h2>
+            <div class="category-grid">
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="category-name">CyanMerch</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="category-name">CyanVendor</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="category-name">T-shirt</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="category-name">PDH Sistem Informasi</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="category-name">PDH Telkom</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Flash Sale Hari Ini</h2>
+                <a href="#" class="section-link">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Smartwatch Premium dengan Fitur Kesehatan Lengkap</h3>
+                        <div class="product-price">Rp 1.299.000</div>
+                        <div class="product-actions">
+                            <button class="btn-secondary">Beli Sekarang</button>
+                            <button class="btn-cart add-to-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Headphone" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Headphone Wireless Noise Cancelling</h3>
+                        <div class="product-price">Rp 899.000</div>
+                        <div class="product-actions">
+                            <button class="btn-secondary">Beli Sekarang</button>
+                            <button class="btn-cart add-to-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Sepatu" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Sepatu Sneakers Casual Premium</h3>
+                        <div class="product-price">Rp 549.000</div>
+                        <div class="product-actions">
+                            <button class="btn-secondary">Beli Sekarang</button>
+                            <button class="btn-cart add-to-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1564078246271-1d859c065b4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Tas" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Tas Ransel Laptop Anti Air</h3>
+                        <div class="product-price">Rp 399.000</div>
+                        <div class="product-actions">
+                            <button class="btn-secondary">Beli Sekarang</button>
+                            <button class="btn-cart add-to-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Kamera" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Kamera Digital Mirrorless 4K</h3>
+                        <div class="product-price">Rp 5.999.000</div>
+                        <div class="product-actions">
+                            <button class="btn-secondary">Beli Sekarang</button>
+                            <button class="btn-cart add-to-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Us Section -->
+    <section class="about-us">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="about-title">Tentang Kami</h2>
+                    <p class="about-description">
+                        TokoKu adalah platform e-commerce terpercaya yang telah berdiri sejak 2020. Kami berkomitmen untuk menyediakan produk berkualitas dengan harga terjangkau bagi seluruh masyarakat Indonesia.
+                    </p>
+                    <p class="about-description">
+                        Dengan tim yang berdedikasi dan pengalaman di bidang retail, kami terus berinovasi untuk memberikan pengalaman berbelanja yang aman, nyaman, dan menyenangkan.
+                    </p>
+                    <a href="#" class="about-btn" id="about-btn">Selengkapnya</a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Tim TokoKu" class="about-image">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang TokoKu</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Cara Pemesanan</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Pengembalian</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Hubungi Kami</a></li>
+                        <li><a href="#">Lokasi Toko</a></li>
+                        <li><a href="#">Status Pesanan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ikuti Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TokoKu. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cart Modal Functionality
+            const cartIcon = document.getElementById('cart-icon');
+            const cartModal = document.getElementById('cart-modal');
+            const cartOverlay = document.getElementById('cart-overlay');
+            const cartClose = document.getElementById('cart-close');
+            
+            // Open cart modal
+            cartIcon.addEventListener('click', function() {
+                cartModal.classList.add('active');
+                cartOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling when cart is open
+            });
+            
+            // Close cart modal
+            function closeCart() {
+                cartModal.classList.remove('active');
+                cartOverlay.classList.remove('active');
+                document.body.style.overflow = ''; // Enable scrolling again
+            }
+            
+            cartClose.addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+            
+            // Close cart when pressing Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && cartModal.classList.contains('active')) {
+                    closeCart();
+                }
+            });
+            
+            // Payment Modal Functionality (Belum Bayar)
+            const paymentIcon = document.getElementById('payment-icon');
+            const paymentModal = document.getElementById('payment-modal');
+            const paymentOverlay = document.getElementById('payment-overlay');
+            const paymentClose = document.getElementById('payment-close');
+            const paymentBadge = document.querySelector('.payment-badge');
+            
+            // Open payment modal
+            paymentIcon.addEventListener('click', function() {
+                paymentModal.classList.add('active');
+                paymentOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling when payment modal is open
+            });
+            
+            // Close payment modal
+            function closePayment() {
+                paymentModal.classList.remove('active');
+                paymentOverlay.classList.remove('active');
+                document.body.style.overflow = ''; // Enable scrolling again
+            }
+            
+            paymentClose.addEventListener('click', closePayment);
+            paymentOverlay.addEventListener('click', closePayment);
+            
+            // Close payment when pressing Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && paymentModal.classList.contains('active')) {
+                    closePayment();
+                }
+            });
+            
+            // Profile dropdown functionality
+            const editProfileBtn = document.querySelector('.dropdown-btn:not(.logout)');
+            const logoutBtn = document.querySelector('.dropdown-btn.logout');
+            
+            editProfileBtn.addEventListener('click', function() {
+                // In a real application, this would redirect to the edit profile page
+                // window.location.href = '/edit-profile';
+                
+                // Show alert for demo purposes
+                alert('Menuju ke halaman edit profil...');
+            });
+            
+            logoutBtn.addEventListener('click', function() {
+                // In a real application, this would log the user out
+                // Show confirmation dialog
+                if (confirm('Apakah Anda yakin ingin keluar dari akun?')) {
+                    alert('Anda telah keluar dari akun.');
+                }
+            });
+            
+            // About button functionality
+            const aboutBtn = document.getElementById('about-btn');
+            
+            aboutBtn.addEventListener('click', function() {
+                // In a real application, this would redirect to the about page
+                // window.location.href = '/about';
+                
+                // Show alert for demo purposes
+                alert('Menuju ke halaman tentang kami selengkapnya...');
+            });
+            
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const notificationBadge = document.querySelector('.notification-badge');
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update cart count
+                    let currentCount = parseInt(notificationBadge.textContent);
+                    notificationBadge.textContent = currentCount + 1;
+                    
+                    // Show a visual feedback
+                    button.innerHTML = '<i class="fas fa-check"></i>';
+                    button.style.backgroundColor = '#4caf50';
+                    button.style.color = 'white';
+                    
+                    // Reset button after 1 second
+                    setTimeout(() => {
+                        button.innerHTML = '<i class="fas fa-shopping-cart"></i>';
+                        button.style.backgroundColor = 'transparent';
+                        button.style.color = '#00bcd4';
+                    }, 1000);
+                });
+            });
+            
+            // Quantity buttons in cart
+            const quantityBtns = document.querySelectorAll('.quantity-btn');
+            
+            quantityBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const quantityValue = this.parentElement.querySelector('.quantity-value');
+                    let currentValue = parseInt(quantityValue.textContent);
+                    
+                    if (this.querySelector('.fa-minus')) {
+                        if (currentValue > 1) {
+                            quantityValue.textContent = currentValue - 1;
+                        }
+                    } else if (this.querySelector('.fa-plus')) {
+                        quantityValue.textContent = currentValue + 1;
+                    }
+                    
+                    // Update cart total (simplified for demo)
+                    updateCartTotal();
+                });
+            });
+            
+            // Update cart total
+            function updateCartTotal() {
+                // This is a simplified version for demo purposes
+                // In a real application, you would calculate based on actual prices and quantities
+                const cartTotal = document.getElementById('cart-total');
+                cartTotal.textContent = 'Rp 3.646.000'; // Static value for demo
+            }
+            
+            // Payment buttons functionality
+            const payButtons = document.querySelectorAll('.btn-pay');
+            const cancelButtons = document.querySelectorAll('.btn-cancel');
+            const paymentCheckoutBtn = document.querySelector('.payment-checkout');
+            
+            payButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // In a real application, this would redirect to the payment page
+                    // window.location.href = '/payment';
+                    
+                    // Show alert for demo purposes
+                    alert('Menuju ke halaman pembayaran...');
+                });
+            });
+            
+            cancelButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // In a real application, this would cancel the order
+                    // Show confirmation dialog
+                    if (confirm('Apakah Anda yakin ingin membatalkan pesanan ini?')) {
+                        // Remove the payment item
+                        const paymentItem = this.closest('.payment-item');
+                        paymentItem.style.opacity = '0';
+                        paymentItem.style.transform = 'translateX(20px)';
+                        
+                        setTimeout(() => {
+                            paymentItem.remove();
+                            
+                            // Update payment badge
+                            let currentCount = parseInt(paymentBadge.textContent);
+                            if (currentCount > 0) {
+                                paymentBadge.textContent = currentCount - 1;
+                                
+                                // If no more unpaid items, show empty message
+                                if (currentCount - 1 === 0) {
+                                    const paymentItems = document.getElementById('payment-items');
+                                    paymentItems.innerHTML = `
+                                        <div class="payment-empty">
+                                            <i class="fas fa-credit-card"></i>
+                                            <p>Tidak ada pesanan yang belum dibayar</p>
+                                        </div>
+                                    `;
+                                    
+                                    // Hide payment footer
+                                    document.querySelector('.payment-footer').style.display = 'none';
+                                }
+                            }
+                        }, 300);
+                    }
+                });
+            });
+            
+            paymentCheckoutBtn.addEventListener('click', function() {
+                // In a real application, this would redirect to the payment page for all items
+                // window.location.href = '/payment-all';
+                
+                // Show alert for demo purposes
+                alert('Menuju ke halaman pembayaran untuk semua pesanan...');
+            });
+            
+            // Animasi untuk kategori
+            const categoryItems = document.querySelectorAll('.category-item');
+            categoryItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('animate');
+                }, index * 100);
+            });
+            
+            // Animasi untuk section header produk
+            const sectionHeader = document.querySelector('.section-header');
+            
+            // Animasi untuk product cards
+            const productCards = document.querySelectorAll('.product-card');
+            
+            // Animasi untuk about us section
+            const aboutContent = document.querySelector('.about-content');
+            
+            // Animasi untuk footer columns
+            const footerColumns = document.querySelectorAll('.footer-column');
+            
+            // Intersection Observer untuk animasi saat scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target === sectionHeader) {
+                            entry.target.classList.add('animate');
+                        } else if (entry.target === aboutContent) {
+                            entry.target.classList.add('animate');
+                        } else if (entry.target.classList.contains('product-card')) {
+                            const index = Array.from(productCards).indexOf(entry.target);
+                            setTimeout(() => {
+                                entry.target.classList.add('animate');
+                            }, index * 100);
+                        } else if (entry.target.classList.contains('footer-column')) {
+                            entry.target.classList.add('animate');
+                        }
+                    }
+                });
+            }, observerOptions);
+            
+            // Mengamati elemen-elemen yang akan dianimasikan
+            observer.observe(sectionHeader);
+            productCards.forEach(card => observer.observe(card));
+            observer.observe(aboutContent);
+            footerColumns.forEach(column => observer.observe(column));
+            
+            // Poster Slider Functionality
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentSlide = 0;
+            let slideInterval;
+            
+            // Function to show a specific slide
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Remove active class from all indicators
+                indicators.forEach(indicator => {
+                    indicator.classList.remove('active');
+                });
+                
+                // Show the selected slide
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                
+                // Update current slide index
+                currentSlide = index;
+            }
+            
+            // Function to go to the next slide
+            function nextSlide() {
+                let index = currentSlide + 1;
+                if (index >= slides.length) {
+                    index = 0;
+                }
+                showSlide(index);
+            }
+            
+            // Function to go to the previous slide
+            function prevSlide() {
+                let index = currentSlide - 1;
+                if (index < 0) {
+                    index = slides.length - 1;
+                }
+                showSlide(index);
+            }
+            
+            // Function to start the automatic slide show
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+            }
+            
+            // Function to stop the automatic slide show
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+            
+            // Event listeners for navigation buttons
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                stopSlideShow();
+                startSlideShow(); // Restart the slideshow after manual navigation
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                stopSlideShow();
+                startSlideShow(); // Restart the slideshow after manual navigation
+            });
+            
+            // Event listeners for indicators
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    showSlide(index);
+                    stopSlideShow();
+                    startSlideShow(); // Restart the slideshow after manual navigation
+                });
+            });
+            
+            // Pause the slideshow when hovering over the slider
+            const sliderContainer = document.querySelector('.slider-container');
+            sliderContainer.addEventListener('mouseenter', stopSlideShow);
+            sliderContainer.addEventListener('mouseleave', startSlideShow);
+            
+            // Start the automatic slide show
+            startSlideShow();
+        });
+    </script>
+</body>
+</html>

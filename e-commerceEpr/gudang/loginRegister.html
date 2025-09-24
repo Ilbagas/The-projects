@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register - TokoKu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .auth-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .auth-image {
+            flex: 1;
+            background: linear-gradient(135deg, #00bcd4, #0097a7);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .auth-image-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .auth-image h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .auth-image p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .auth-image .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .auth-image .logo i {
+            margin-right: 10px;
+        }
+        
+        .auth-form {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-toggle {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .toggle-btn {
+            flex: 1;
+            padding: 12px 0;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .toggle-btn.active {
+            color: #00bcd4;
+        }
+        
+        .toggle-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #00bcd4;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #00bcd4;
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+        }
+        
+        .form-group.password {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 38px;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .form-check-input {
+            margin-right: 8px;
+        }
+        
+        .form-check-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .form-check a {
+            margin-left: auto;
+            color: #00bcd4;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .form-check a:hover {
+            color: #0097a7;
+        }
+        
+        .btn-primary {
+            width: 100%;
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0097a7;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: #eee;
+        }
+        
+        .divider span {
+            padding: 0 15px;
+        }
+        
+        .social-login {
+            margin-bottom: 20px;
+        }
+        
+        .btn-google {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-google:hover {
+            background-color: #f5f5f5;
+            border-color: #ddd;
+        }
+        
+        .btn-google i {
+            margin-right: 10px;
+            font-size: 18px;
+            color: #ea4335;
+        }
+        
+        .form-footer {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-top: 20px;
+        }
+        
+        .form-footer a {
+            color: #00bcd4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .form-footer a:hover {
+            color: #0097a7;
+        }
+        
+        .auth-forms {
+            position: relative;
+        }
+        
+        .auth-form {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+            visibility: hidden;
+        }
+        
+        .auth-form.active {
+            opacity: 1;
+            transform: translateX(0);
+            visibility: visible;
+            position: relative;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .alert-error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .alert.show {
+            display: block;
+        }
+        
+        .required-field {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .required-field.show {
+            display: block;
+        }
+        
+        .region-select-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .region-select-group .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+                max-width: 400px;
+                margin: 20px;
+            }
+            
+            .auth-image {
+                padding: 30px;
+                min-height: 200px;
+            }
+            
+            .auth-image h1 {
+                font-size: 28px;
+            }
+            
+            .auth-form {
+                padding: 30px;
+            }
+            
+            .form-header h2 {
+                font-size: 24px;
+            }
+            
+            .region-select-group {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .region-select-group .form-group {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-image">
+            <div class="auth-image-content">
+                <div class="logo">
+                    <i class="fas fa-store"></i> TokoKu
+                </div>
+                <h1>Selamat Datang di TokoKu</h1>
+                <p>Masuk atau daftar sekarang untuk menikmati berbagai penawaran menarik dan pengalaman berbelanja yang menyenangkan.</p>
+            </div>
+        </div>
+        
+        <div class="auth-forms">
+            <!-- Login Form -->
+            <div class="auth-form active" id="login-form">
+                <div class="form-header">
+                    <h2>Masuk ke Akun Anda</h2>
+                    <p>Masukkan email dan password untuk melanjutkan</p>
+                </div>
+                
+                <div class="alert alert-success" id="login-success">
+                    <i class="fas fa-check-circle"></i> Login berhasil! Anda akan diarahkan ke halaman utama.
+                </div>
+                
+                <div class="alert alert-error" id="login-error">
+                    <i class="fas fa-exclamation-circle"></i> Email atau password salah. Silakan coba lagi.
+                </div>
+                
+                <form id="login-form-element">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="nama@email.com" required>
+                        <div class="required-field" id="login-email-error">Email harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group password">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Password Anda" required>
+                        <i class="fas fa-eye password-toggle" id="login-password-toggle"></i>
+                        <div class="required-field" id="login-password-error">Password harus diisi</div>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input type="checkbox" id="remember-me" class="form-check-input">
+                        <label for="remember-me" class="form-check-label">Ingat saya</label>
+                        <a href="#" id="forgot-password">Lupa password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Masuk</button>
+                </form>
+                
+                <div class="divider">
+                    <span>Atau masuk dengan</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="btn-google" id="login-google">
+                        <i class="fab fa-google"></i> Masuk dengan Google
+                    </button>
+                </div>
+                
+                <div class="form-footer">
+                    <p>Belum punya akun? <a href="#" id="show-register">Daftar sekarang</a></p>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div class="auth-form" id="register-form">
+                <div class="form-header">
+                    <h2>Buat Akun Baru</h2>
+                    <p>Isi data di bawah ini untuk membuat akun</p>
+                </div>
+                
+                <div class="alert alert-success" id="register-success">
+                    <i class="fas fa-check-circle"></i> Pendaftaran berhasil! Silakan cek email untuk verifikasi.
+                </div>
+                
+                <div class="alert alert-error" id="register-error">
+                    <i class="fas fa-exclamation-circle"></i> Pendaftaran gagal. Silakan coba lagi.
+                </div>
+                
+                <form id="register-form-element">
+                    <div class="form-group">
+                        <label for="register-name">Nama Lengkap</label>
+                        <input type="text" id="register-name" class="form-control" placeholder="Nama Lengkap" required>
+                        <div class="required-field" id="register-name-error">Nama lengkap harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="nama@email.com" required>
+                        <div class="required-field" id="register-email-error">Email harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-phone">Nomor Telepon</label>
+                        <input type="tel" id="register-phone" class="form-control" placeholder="08xxxxxxxxxx" required>
+                        <div class="required-field" id="register-phone-error">Nomor telepon harus diisi</div>
+                    </div>
+                    
+                    <div class="region-select-group">
+                        <div class="form-group">
+                            <label for="register-city">Kota/Kabupaten</label>
+                            <select id="register-city" class="form-control" required>
+                                <option value="">Pilih Kota/Kabupaten</option>
+                                <option value="jakarta-selatan">Jakarta Selatan</option>
+                                <option value="jakarta-timur">Jakarta Timur</option>
+                                <option value="jakarta-barat">Jakarta Barat</option>
+                                <option value="jakarta-utara">Jakarta Utara</option>
+                                <option value="jakarta-pusat">Jakarta Pusat</option>
+                                <option value="kep-seribu">Kepulauan Seribu</option>
+                            </select>
+                            <div class="required-field" id="register-city-error">Kota/Kabupaten harus dipilih</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-district">Kecamatan</label>
+                            <select id="register-district" class="form-control" required>
+                                <option value="">Pilih Kecamatan</option>
+                                <!-- Kecamatan Jakarta Selatan -->
+                                <option value="kebayoran-baru" data-city="jakarta-selatan">Kebayoran Baru</option>
+                                <option value="kebayoran-lama" data-city="jakarta-selatan">Kebayoran Lama</option>
+                                <option value="pesanggrahan" data-city="jakarta-selatan">Pesanggrahan</option>
+                                <option value="cilandak" data-city="jakarta-selatan">Cilandak</option>
+                                <option value="pasar-minggu" data-city="jakarta-selatan">Pasar Minggu</option>
+                                <option value="jagakarsa" data-city="jakarta-selatan">Jagakarsa</option>
+                                <option value="mampang-prapatan" data-city="jakarta-selatan">Mampang Prapatan</option>
+                                <option value="tebet" data-city="jakarta-selatan">Tebet</option>
+                                <option value="setiabudi" data-city="jakarta-selatan">Setiabudi</option>
+                                <option value=" Pancoran" data-city="jakarta-selatan">Pancoran</option>
+                                
+                                <!-- Kecamatan Jakarta Timur -->
+                                <option value="matraman" data-city="jakarta-timur">Matraman</option>
+                                <option value="pulo-gadung" data-city="jakarta-timur">Pulo Gadung</option>
+                                <option value="jatiwaringin" data-city="jakarta-timur">Jatiwaringin</option>
+                                <option value="duren-sawit" data-city="jakarta-timur">Duren Sawit</option>
+                                <option value="kramat-jati" data-city="jakarta-timur">Kramat Jati</option>
+                                <option value="makasar" data-city="jakarta-timur">Makasar</option>
+                                <option value="pasar-rebo" data-city="jakarta-timur">Pasar Rebo</option>
+                                <option value="ciracas" data-city="jakarta-timur">Ciracas</option>
+                                <option value="cipayung" data-city="jakarta-timur">Cipayung</option>
+                                <option value="cakung" data-city="jakarta-timur">Cakung</option>
+                                
+                                <!-- Kecamatan Jakarta Barat -->
+                                <option value="taman-sari" data-city="jakarta-barat">Taman Sari</option>
+                                <option value="tambora" data-city="jakarta-barat">Tambora</option>
+                                <option value="grogol-petamburan" data-city="jakarta-barat">Grogol Petamburan</option>
+                                <option value="kebon-jeruk" data-city="jakarta-barat">Kebon Jeruk</option>
+                                <option value="kalideres" data-city="jakarta-barat">Kalideres</option>
+                                <option value="palmerah" data-city="jakarta-barat">Palmerah</option>
+                                <option value="kembangan" data-city="jakarta-barat">Kembangan</option>
+                                <option value="cengkareng" data-city="jakarta-barat">Cengkareng</option>
+                                
+                                <!-- Kecamatan Jakarta Utara -->
+                                <option value="penjaringan" data-city="jakarta-utara">Penjaringan</option>
+                                <option value="tanjung-priok" data-city="jakarta-utara">Tanjung Priok</option>
+                                <option value="koja" data-city="jakarta-utara">Koja</option>
+                                <option value="cilincing" data-city="jakarta-utara">Cilincing</option>
+                                <option value="kelapa-gading" data-city="jakarta-utara">Kelapa Gading</option>
+                                
+                                <!-- Kecamatan Jakarta Pusat -->
+                                <option value="gambir" data-city="jakarta-pusat">Gambir</option>
+                                <option value="sawah-besar" data-city="jakarta-pusat">Sawah Besar</option>
+                                <option value="kemayoran" data-city="jakarta-pusat">Kemayoran</option>
+                                <option value="senen" data-city="jakarta-pusat">Senen</option>
+                                <option value="cempaka-putih" data-city="jakarta-pusat">Cempaka Putih</option>
+                                <option value="menteng" data-city="jakarta-pusat">Menteng</option>
+                                <option value="tanah-abang" data-city="jakarta-pusat">Tanah Abang</option>
+                                <option value="johar-baru" data-city="jakarta-pusat">Johar Baru</option>
+                                
+                                <!-- Kecamatan Kepulauan Seribu -->
+                                <option value="kepulauan-seribu-utara" data-city="kep-seribu">Kepulauan Seribu Utara</option>
+                                <option value="kepulauan-seribu-selatan" data-city="kep-seribu">Kepulauan Seribu Selatan</option>
+                            </select>
+                            <div class="required-field" id="register-district-error">Kecamatan harus dipilih</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-address">Alamat Detail</label>
+                        <textarea id="register-address" class="form-control" placeholder="Nama jalan, nomor rumah, RT/RW, kode pos" rows="3" required></textarea>
+                        <div class="required-field" id="register-address-error">Alamat detail harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group password">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" class="form-control" placeholder="Password Anda" required>
+                        <i class="fas fa-eye password-toggle" id="register-password-toggle"></i>
+                        <div class="required-field" id="register-password-error">Password harus diisi</div>
+                    </div>
+                    
+                    <div class="form-group password">
+                        <label for="register-confirm-password">Konfirmasi Password</label>
+                        <input type="password" id="register-confirm-password" class="form-control" placeholder="Konfirmasi Password" required>
+                        <i class="fas fa-eye password-toggle" id="register-confirm-password-toggle"></i>
+                        <div class="required-field" id="register-confirm-password-error">Konfirmasi password harus diisi</div>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input type="checkbox" id="agree-terms" class="form-check-input" required>
+                        <label for="agree-terms" class="form-check-label">Saya setuju dengan <a href="#">Syarat & Ketentuan</a> dan <a href="#">Kebijakan Privasi</a></label>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Daftar</button>
+                </form>
+                
+                <div class="divider">
+                    <span>Atau daftar dengan</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="btn-google" id="register-google">
+                        <i class="fab fa-google"></i> Daftar dengan Google
+                    </button>
+                </div>
+                
+                <div class="form-footer">
+                    <p>Sudah punya akun? <a href="#" id="show-login">Masuk sekarang</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle between login and register forms
+            const showRegisterLink = document.getElementById('show-register');
+            const showLoginLink = document.getElementById('show-login');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            
+            showRegisterLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                
+                // Hide alerts and error messages when switching forms
+                hideAllAlerts();
+                hideAllRequiredFields();
+            });
+            
+            showLoginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                registerForm.classList.remove('active');
+                loginForm.classList.add('active');
+                
+                // Hide alerts and error messages when switching forms
+                hideAllAlerts();
+                hideAllRequiredFields();
+            });
+            
+            // Function to hide all alerts
+            function hideAllAlerts() {
+                document.getElementById('login-success').classList.remove('show');
+                document.getElementById('login-error').classList.remove('show');
+                document.getElementById('register-success').classList.remove('show');
+                document.getElementById('register-error').classList.remove('show');
+            }
+            
+            // Function to hide all required field messages
+            function hideAllRequiredFields() {
+                const requiredFields = document.querySelectorAll('.required-field');
+                requiredFields.forEach(field => {
+                    field.classList.remove('show');
+                });
+            }
+            
+            // Password toggle functionality
+            const passwordToggles = document.querySelectorAll('.password-toggle');
+            
+            passwordToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const passwordInput = this.previousElementSibling;
+                    
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                        this.classList.remove('fa-eye');
+                        this.classList.add('fa-eye-slash');
+                    } else {
+                        passwordInput.type = 'password';
+                        this.classList.remove('fa-eye-slash');
+                        this.classList.add('fa-eye');
+                    }
+                });
+            });
+            
+            // Dynamic district selection based on city
+            const citySelect = document.getElementById('register-city');
+            const districtSelect = document.getElementById('register-district');
+            const districtOptions = districtSelect.querySelectorAll('option');
+            
+            citySelect.addEventListener('change', function() {
+                const selectedCity = this.value;
+                
+                // Reset district selection
+                districtSelect.value = '';
+                
+                // Show/hide district options based on selected city
+                districtOptions.forEach(option => {
+                    if (option.value === '') {
+                        // Keep the default "Pilih Kecamatan" option
+                        return;
+                    }
+                    
+                    const optionCity = option.getAttribute('data-city');
+                    if (optionCity === selectedCity) {
+                        option.style.display = 'block';
+                    } else {
+                        option.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Initialize district options (hide all except default)
+            districtOptions.forEach(option => {
+                if (option.value !== '') {
+                    option.style.display = 'none';
+                }
+            });
+            
+            // Login form submission
+            const loginFormElement = document.getElementById('login-form-element');
+            const loginSuccess = document.getElementById('login-success');
+            const loginError = document.getElementById('login-error');
+            
+            loginFormElement.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Hide previous alerts and error messages
+                hideAllAlerts();
+                hideAllRequiredFields();
+                
+                // Validation
+                let isValid = true;
+                
+                if (!email) {
+                    document.getElementById('login-email-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!password) {
+                    document.getElementById('login-password-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Simulate API call
+                    setTimeout(() => {
+                        // For demo purposes, we'll assume login is successful
+                        // In a real application, you would check credentials against a database
+                        loginSuccess.classList.add('show');
+                        
+                        // Redirect to home page after successful login
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 2000);
+                    }, 1000);
+                } else {
+                    loginError.classList.add('show');
+                }
+            });
+            
+            // Register form submission
+            const registerFormElement = document.getElementById('register-form-element');
+            const registerSuccess = document.getElementById('register-success');
+            const registerError = document.getElementById('register-error');
+            
+            registerFormElement.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const phone = document.getElementById('register-phone').value;
+                const city = document.getElementById('register-city').value;
+                const district = document.getElementById('register-district').value;
+                const address = document.getElementById('register-address').value;
+                const password = document.getElementById('register-password').value;
+                const confirmPassword = document.getElementById('register-confirm-password').value;
+                const agreeTerms = document.getElementById('agree-terms').checked;
+                
+                // Hide previous alerts and error messages
+                hideAllAlerts();
+                hideAllRequiredFields();
+                
+                // Validation
+                let isValid = true;
+                
+                if (!name) {
+                    document.getElementById('register-name-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!email) {
+                    document.getElementById('register-email-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!phone) {
+                    document.getElementById('register-phone-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!city) {
+                    document.getElementById('register-city-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!district) {
+                    document.getElementById('register-district-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!address) {
+                    document.getElementById('register-address-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!password) {
+                    document.getElementById('register-password-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!confirmPassword) {
+                    document.getElementById('register-confirm-password-error').classList.add('show');
+                    isValid = false;
+                }
+                
+                if (password && confirmPassword && password !== confirmPassword) {
+                    registerError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Password dan konfirmasi password tidak cocok.';
+                    registerError.classList.add('show');
+                    isValid = false;
+                }
+                
+                if (!agreeTerms) {
+                    registerError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Anda harus menyetujui syarat dan ketentuan.';
+                    registerError.classList.add('show');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Simulate API call
+                    setTimeout(() => {
+                        // For demo purposes, we'll assume registration is successful
+                        registerSuccess.classList.add('show');
+                        
+                        // Reset form
+                        registerFormElement.reset();
+                        
+                        // Switch to login form after successful registration
+                        setTimeout(() => {
+                            registerForm.classList.remove('active');
+                            loginForm.classList.add('active');
+                            registerSuccess.classList.remove('show');
+                        }, 3000);
+                    }, 1000);
+                }
+            });
+            
+            // Forgot password functionality
+            const forgotPasswordLink = document.getElementById('forgot-password');
+            
+            forgotPasswordLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                
+                if (email) {
+                    // In a real application, this would send a password reset email
+                    alert(`Link reset password telah dikirim ke ${email}`);
+                } else {
+                    alert('Silakan masukkan email Anda terlebih dahulu');
+                }
+            });
+            
+            // Google login functionality
+            const loginGoogleBtn = document.getElementById('login-google');
+            const registerGoogleBtn = document.getElementById('register-google');
+            
+            loginGoogleBtn.addEventListener('click', function() {
+                // In a real application, this would initiate Google OAuth flow
+                alert('Mengarahkan ke login dengan Google...');
+                
+                // Simulate successful login
+                setTimeout(() => {
+                    loginSuccess.classList.add('show');
+                    
+                    // Redirect to home page after successful login
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                }, 1000);
+            });
+            
+            registerGoogleBtn.addEventListener('click', function() {
+                // In a real application, this would initiate Google OAuth flow
+                alert('Mengarahkan ke pendaftaran dengan Google...');
+                
+                // Simulate successful registration
+                setTimeout(() => {
+                    registerSuccess.classList.add('show');
+                    
+                    // Switch to login form after successful registration
+                    setTimeout(() => {
+                        registerForm.classList.remove('active');
+                        loginForm.classList.add('active');
+                        registerSuccess.classList.remove('show');
+                    }, 3000);
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

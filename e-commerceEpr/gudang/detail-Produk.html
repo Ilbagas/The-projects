@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - TokoKu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00bcd4;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.02);
+        }
+        
+        .logo i {
+            margin-right: 8px;
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #00bcd4;
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.2);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-btn:hover {
+            background-color: #0097a7;
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-icon {
+            position: relative;
+            color: #555;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .nav-icon:hover {
+            color: #00bcd4;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ffeb3b;
+            color: #333;
+            font-size: 10px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .payment-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #f44336;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-btn {
+            background: none;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .profile-btn:hover {
+            border-color: #00bcd4;
+            color: #00bcd4;
+            background-color: rgba(0, 188, 212, 0.05);
+        }
+        
+        .profile-btn i {
+            font-size: 18px;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 15px 0;
+            font-size: 14px;
+        }
+        
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: #00bcd4;
+        }
+        
+        .breadcrumb .separator {
+            margin: 0 10px;
+            color: #999;
+        }
+        
+        .breadcrumb .current {
+            color: #00bcd4;
+            font-weight: 500;
+        }
+        
+        /* Product Detail Section */
+        .product-detail {
+            padding: 30px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .product-detail-container {
+            display: flex;
+            gap: 40px;
+        }
+        
+        /* Product Gallery */
+        .product-gallery {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        .main-image-container {
+            position: relative;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .main-image-container:hover .main-image {
+            transform: scale(1.05);
+        }
+        
+        .zoom-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #333;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .main-image-container:hover .zoom-icon {
+            opacity: 1;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+        
+        .thumbnail {
+            min-width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .thumbnail.active {
+            border-color: #00bcd4;
+        }
+        
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Product Info */
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-category {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .product-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stars {
+            color: #ffc107;
+            margin-right: 10px;
+        }
+        
+        .rating-value {
+            font-weight: 500;
+            margin-right: 10px;
+        }
+        
+        .rating-count {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .product-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #00bcd4;
+            margin-bottom: 20px;
+        }
+        
+        .product-price .original-price {
+            font-size: 20px;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .product-description {
+            margin-bottom: 25px;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .product-options {
+            margin-bottom: 25px;
+        }
+        
+        .option-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .model-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .model-option {
+            padding: 10px 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .model-option:hover {
+            border-color: #00bcd4;
+            background-color: rgba(0, 188, 212, 0.05);
+        }
+        
+        .model-option.active {
+            background-color: #00bcd4;
+            color: white;
+            border-color: #00bcd4;
+        }
+        
+        .model-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ffeb3b;
+            color: #333;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+        
+        .model-option.active .model-badge {
+            background-color: white;
+            color: #00bcd4;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .color-option.active {
+            border-color: #333;
+            transform: scale(1.1);
+        }
+        
+        .size-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .size-option {
+            padding: 8px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .size-option:hover {
+            border-color: #00bcd4;
+        }
+        
+        .size-option.active {
+            background-color: #00bcd4;
+            color: white;
+            border-color: #00bcd4;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .quantity-label {
+            font-size: 16px;
+            font-weight: 500;
+            margin-right: 15px;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background-color: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .btn-primary {
+            background-color: #ffeb3b;
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ffd600;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 235, 59, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #0097a7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);
+        }
+        
+        .product-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .meta-item i {
+            margin-right: 8px;
+            color: #00bcd4;
+        }
+        
+        /* Product Tabs */
+        .product-tabs {
+            padding: 40px 0;
+        }
+        
+        .tab-headers {
+            display: flex;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        
+        .tab-header {
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab-header.active {
+            color: #00bcd4;
+            border-bottom-color: #00bcd4;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .spec-table tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .spec-table td {
+            padding: 12px 0;
+        }
+        
+        .spec-table td:first-child {
+            font-weight: 500;
+            width: 30%;
+        }
+        
+        .review-item {
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .reviewer-name {
+            font-weight: 500;
+        }
+        
+        .review-date {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .review-rating {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        /* Related Products */
+        .related-products {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .related-product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .related-product-card {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .related-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .related-product-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+        
+        .related-product-card:hover .related-product-image {
+            transform: scale(1.03);
+        }
+        
+        .related-product-info {
+            padding: 15px;
+        }
+        
+        .related-product-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 48px;
+        }
+        
+        .related-product-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00bcd4;
+            margin-bottom: 12px;
+        }
+        
+        .related-product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-view {
+            background-color: transparent;
+            color: #00bcd4;
+            border: 1px solid #00bcd4;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .btn-view:hover {
+            background-color: #00bcd4;
+            color: white;
+        }
+        
+        .btn-cart {
+            background-color: transparent;
+            color: #00bcd4;
+            border: 1px solid #00bcd4;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-cart:hover {
+            background-color: #00bcd4;
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #f5f5f5;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: #00bcd4;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .product-detail-container {
+                flex-direction: column;
+            }
+            
+            .product-gallery {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-content {
+                flex-wrap: wrap;
+            }
+            
+            .search-container {
+                order: 3;
+                flex-basis: 100%;
+                margin: 15px 0 0;
+            }
+            
+            .profile-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            
+            .profile-btn span {
+                display: none;
+            }
+            
+            .product-title {
+                font-size: 24px;
+            }
+            
+            .product-price {
+                font-size: 26px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .related-product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .model-options {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .model-option {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-store"></i> TokoKu
+                </a>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Cari produk, merek, atau kategori">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="nav-icons">
+                    <div class="nav-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="nav-icon" id="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                        <span class="payment-badge">2</span>
+                    </div>
+                    <div class="nav-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <button class="profile-btn" id="profile-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Profil Saya</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Breadcrumb -->
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span class="separator">></span>
+            <a href="#">Elektronik</a>
+            <span class="separator">></span>
+            <a href="#">Aksesoris Gadget</a>
+            <span class="separator">></span>
+            <span class="current">Smartwatch Premium dengan Fitur Kesehatan Lengkap</span>
+        </div>
+    </div>
+    
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-container">
+                <!-- Product Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch" class="main-image" id="main-image">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="thumbnail-container">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch 1" class="thumbnail active" data-src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                        <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch 2" class="thumbnail" data-src="https://images.unsplash.com/photo-1544117519-31a4b719223d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                        <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch 3" class="thumbnail" data-src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch 4" class="thumbnail" data-src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="product-category">Aksesoris Gadget</div>
+                    <h1 class="product-title">Smartwatch Premium dengan Fitur Kesehatan Lengkap</h1>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-value">4.5</span>
+                        <span class="rating-count">(128 ulasan)</span>
+                    </div>
+                    
+                    <div class="product-price">
+                        Rp 1.299.000
+                        <span class="original-price">Rp 1.599.000</span>
+                    </div>
+                    
+                    <div class="product-description">
+                        Smartwatch premium dengan desain elegan dan fitur kesehatan lengkap. Dilengkapi dengan monitor detak jantung, pengukur oksigen darah, pelacak tidur, dan berbagai mode olahraga. Tahan air hingga 50 meter dan baterai yang tahan hingga 7 hari.
+                    </div>
+                    
+                    <div class="product-options">
+                        <div class="option-title">Model:</div>
+                        <div class="model-options">
+                            <div class="model-option active" data-model="Standard">
+                                Standard
+                                <span class="model-badge">Terlaris</span>
+                            </div>
+                            <div class="model-option" data-model="Pro">
+                                Pro
+                                <span class="model-badge">Baru</span>
+                            </div>
+                            <div class="model-option" data-model="Sport">
+                                Sport
+                            </div>
+                            <div class="model-option" data-model="Lite">
+                                Lite
+                            </div>
+                        </div>
+                        
+                        <div class="option-title">Warna:</div>
+                        <div class="color-options">
+                            <div class="color-option active" style="background-color: #000000;" data-color="Hitam"></div>
+                            <div class="color-option" style="background-color: #ffffff; border: 1px solid #e0e0e0;" data-color="Putih"></div>
+                            <div class="color-option" style="background-color: #3498db;" data-color="Biru"></div>
+                            <div class="color-option" style="background-color: #e74c3c;" data-color="Merah"></div>
+                        </div>
+                        
+                        <div class="option-title">Ukuran:</div>
+                        <div class="size-options">
+                            <div class="size-option active" data-size="42mm">42mm</div>
+                            <div class="size-option" data-size="46mm">46mm</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <div class="quantity-label">Jumlah:</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="decrease-quantity">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10">
+                            <button class="quantity-btn" id="increase-quantity">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn-primary" id="buy-now">Beli Sekarang</button>
+                        <button class="btn-secondary" id="add-to-cart">Tambah ke Keranjang</button>
+                    </div>
+                    
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Gratis Ongkir</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Garansi Resmi 1 Tahun</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-undo-alt"></i>
+                            <span>30 Hari Pengembalian</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Product Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tab-headers">
+                <div class="tab-header active" data-tab="description">Deskripsi</div>
+                <div class="tab-header" data-tab="specifications">Spesifikasi</div>
+                <div class="tab-header" data-tab="reviews">Ulasan</div>
+            </div>
+            
+            <div class="tab-content active" id="description">
+                <p>Smartwatch premium dengan desain elegan dan fitur kesehatan lengkap. Dilengkapi dengan monitor detak jantung, pengukur oksigen darah, pelacak tidur, dan berbagai mode olahraga. Tahan air hingga 50 meter dan baterai yang tahan hingga 7 hari.</p>
+                <p>Dengan layar AMOLED 1.4 inch yang jernih dan tajam, smartwatch ini memberikan pengalaman visual yang memukau. Layar tersebut juga dilindungi dengan kaca mineral yang tahan gores.</p>
+                <p>Smartwatch ini kompatibel dengan iOS dan Android, sehingga dapat digunakan dengan berbagai jenis smartphone. Anda juga dapat menerima notifikasi, panggilan, dan pesan langsung di pergelangan tangan Anda.</p>
+                <p>Dilengkapi dengan GPS built-in, smartwatch ini dapat melacak aktivitas lari, bersepeda, dan berjalan dengan akurasi tinggi. Data aktivitas Anda akan disimpan dan dapat dianalisis melalui aplikasi yang tersedia.</p>
+                
+                <h3 style="margin-top: 25px; margin-bottom: 15px;">Perbedaan Model:</h3>
+                <ul style="margin-left: 20px; margin-bottom: 15px; color: #555;">
+                    <li><strong>Standard:</strong> Fitur kesehatan dasar, baterai 5 hari, tahan air 30m</li>
+                    <li><strong>Pro:</strong> Fitur kesehatan lengkap, ECG, baterai 7 hari, tahan air 50m</li>
+                    <li><strong>Sport:</strong> Fokus olahraga, GPS lebih akurat, 120+ mode olahraga</li>
+                    <li><strong>Lite:</strong> Ringkas, baterai 10 hari, fitur dasar</li>
+                </ul>
+            </div>
+            
+            <div class="tab-content" id="specifications">
+                <table class="spec-table">
+                    <tr>
+                        <td>Merek</td>
+                        <td>TechWatch</td>
+                    </tr>
+                    <tr>
+                        <td>Model</td>
+                        <td>Premium Health Pro</td>
+                    </tr>
+                    <tr>
+                        <td>Ukuran Layar</td>
+                        <td>1.4 inch</td>
+                    </tr>
+                    <tr>
+                        <td>Tipe Layar</td>
+                        <td>AMOLED</td>
+                    </tr>
+                    <tr>
+                        <td>Konektivitas</td>
+                        <td>Bluetooth 5.0, WiFi, GPS</td>
+                    </tr>
+                    <tr>
+                        <td>Kompatibilitas</td>
+                        <td>iOS 12.0+, Android 6.0+</td>
+                    </tr>
+                    <tr>
+                        <td>Baterai</td>
+                        <td>420mAh, tahan hingga 7 hari</td>
+                    </tr>
+                    <tr>
+                        <td>Fitur Kesehatan</td>
+                        <td>Monitor detak jantung, SpO2, pelacak tidur, stress monitor</td>
+                    </tr>
+                    <tr>
+                        <td>Fitur Olahraga</td>
+                        <td>120+ mode olahraga</td>
+                    </tr>
+                    <tr>
+                        <td>Ketahanan Air</td>
+                        <td>5ATM (50 meter)</td>
+                    </tr>
+                    <tr>
+                        <td>Material</td>
+                        <td>Aluminum alloy, silicone strap</td>
+                    </tr>
+                    <tr>
+                        <td>Berat</td>
+                        <td>45g (tanpa strap)</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="tab-content" id="reviews">
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer-name">Andi Pratama</div>
+                        <div class="review-date">15 Mei 2023</div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-text">
+                        Smartwatch ini sangat bagus! Fitur kesehatannya lengkap dan akurat. Baterainya juga tahan lama, bisa sampai 7 hari dengan penggunaan normal. Desainnya elegan dan nyaman dipakai sehari-hari. Recommended!
+                    </div>
+                </div>
+                
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer-name">Siti Nurhaliza</div>
+                        <div class="review-date">10 Mei 2023</div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="review-text">
+                        Saya sudah menggunakan smartwatch ini selama 2 minggu dan sangat puas. Fitur monitor detak jantung dan SpO2 sangat membantu untuk menjaga kesehatan. Layarnya juga jernih dan responsif. Hanya saja aplikasinya masih perlu sedikit perbaikan.
+                    </div>
+                </div>
+                
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer-name">Budi Santoso</div>
+                        <div class="review-date">5 Mei 2023</div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="review-text">
+                        Smartwatch dengan fitur lengkap dan harga terjangkau. GPS-nya akurat untuk tracking lari. Saya suka dengan banyaknya pilihan watch face yang bisa diunduh. Untuk ukuran smartwatch di kelasnya, ini sudah sangat bagus.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">Produk Terkait</h2>
+            <div class="related-product-grid">
+                <div class="related-product-card">
+                    <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch 2" class="related-product-image">
+                    <div class="related-product-info">
+                        <h3 class="related-product-name">Smartwatch Sport dengan GPS</h3>
+                        <div class="related-product-price">Rp 999.000</div>
+                        <div class="related-product-actions">
+                            <a href="#" class="btn-view">Lihat</a>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-product-card">
+                    <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch 3" class="related-product-image">
+                    <div class="related-product-info">
+                        <h3 class="related-product-name">Smartwatch Fashion Minimalis</h3>
+                        <div class="related-product-price">Rp 799.000</div>
+                        <div class="related-product-actions">
+                            <a href="#" class="btn-view">Lihat</a>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-product-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch 4" class="related-product-image">
+                    <div class="related-product-info">
+                        <h3 class="related-product-name">Smartwatch Premium Edisi Terbatas</h3>
+                        <div class="related-product-price">Rp 1.599.000</div>
+                        <div class="related-product-actions">
+                            <a href="#" class="btn-view">Lihat</a>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="related-product-card">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smartwatch 5" class="related-product-image">
+                    <div class="related-product-info">
+                        <h3 class="related-product-name">Smartwatch Hybrid Classic</h3>
+                        <div class="related-product-price">Rp 1.199.000</div>
+                        <div class="related-product-actions">
+                            <a href="#" class="btn-view">Lihat</a>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang TokoKu</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Cara Pemesanan</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Pengembalian</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Hubungi Kami</a></li>
+                        <li><a href="#">Lokasi Toko</a></li>
+                        <li><a href="#">Status Pesanan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ikuti Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TokoKu. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gallery functionality
+            const mainImage = document.getElementById('main-image');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // Remove active class from all thumbnails
+                    thumbnails.forEach(thumb => thumb.classList.remove('active'));
+                    
+                    // Add active class to clicked thumbnail
+                    this.classList.add('active');
+                    
+                    // Change main image
+                    mainImage.src = this.getAttribute('data-src');
+                });
+            });
+            
+            // Zoom icon functionality
+            const zoomIcon = document.querySelector('.zoom-icon');
+            zoomIcon.addEventListener('click', function() {
+                // In a real application, this would open a lightbox or zoom modal
+                alert('Fitur zoom gambar akan segera hadir!');
+            });
+            
+            // Model options functionality
+            const modelOptions = document.querySelectorAll('.model-option');
+            modelOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all model options
+                    modelOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked model option
+                    this.classList.add('active');
+                    
+                    // Update product price based on model
+                    const model = this.getAttribute('data-model');
+                    const productPrice = document.querySelector('.product-price');
+                    const originalPrice = document.querySelector('.original-price');
+                    
+                    if (model === 'Pro') {
+                        productPrice.innerHTML = 'Rp 1.599.000 <span class="original-price">Rp 1.899.000</span>';
+                    } else if (model === 'Sport') {
+                        productPrice.innerHTML = 'Rp 1.199.000 <span class="original-price">Rp 1.399.000</span>';
+                    } else if (model === 'Lite') {
+                        productPrice.innerHTML = 'Rp 899.000 <span class="original-price">Rp 1.099.000</span>';
+                    } else {
+                        productPrice.innerHTML = 'Rp 1.299.000 <span class="original-price">Rp 1.599.000</span>';
+                    }
+                });
+            });
+            
+            // Color options functionality
+            const colorOptions = document.querySelectorAll('.color-option');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all color options
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked color option
+                    this.classList.add('active');
+                });
+            });
+            
+            // Size options functionality
+            const sizeOptions = document.querySelectorAll('.size-option');
+            sizeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all size options
+                    sizeOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked size option
+                    this.classList.add('active');
+                });
+            });
+            
+            // Quantity controls
+            const decreaseBtn = document.getElementById('decrease-quantity');
+            const increaseBtn = document.getElementById('increase-quantity');
+            const quantityInput = document.getElementById('quantity');
+            
+            decreaseBtn.addEventListener('click', function() {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            });
+            
+            increaseBtn.addEventListener('click', function() {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue < 10) {
+                    quantityInput.value = currentValue + 1;
+                }
+            });
+            
+            // Tab functionality
+            const tabHeaders = document.querySelectorAll('.tab-header');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tab headers and contents
+                    tabHeaders.forEach(h => h.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab header and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Buy now button
+            const buyNowBtn = document.getElementById('buy-now');
+            buyNowBtn.addEventListener('click', function() {
+                // Get selected options
+                const selectedModel = document.querySelector('.model-option.active').getAttribute('data-model');
+                const selectedColor = document.querySelector('.color-option.active').getAttribute('data-color');
+                const selectedSize = document.querySelector('.size-option.active').getAttribute('data-size');
+                const quantity = document.getElementById('quantity').value;
+                
+                // In a real application, this would redirect to checkout page
+                alert(`Menuju ke halaman checkout dengan:\nModel: ${selectedModel}\nWarna: ${selectedColor}\nUkuran: ${selectedSize}\nJumlah: ${quantity}`);
+            });
+            
+            // Add to cart button
+            const addToCartBtn = document.getElementById('add-to-cart');
+            addToCartBtn.addEventListener('click', function() {
+                // Get product details
+                const productName = document.querySelector('.product-title').textContent;
+                const selectedModel = document.querySelector('.model-option.active').getAttribute('data-model');
+                const selectedColor = document.querySelector('.color-option.active').getAttribute('data-color');
+                const selectedSize = document.querySelector('.size-option.active').getAttribute('data-size');
+                const quantity = document.getElementById('quantity').value;
+                
+                // Show confirmation message
+                alert(`${productName} (${selectedModel}, ${selectedColor}, ${selectedSize}) sebanyak ${quantity} telah ditambahkan ke keranjang!`);
+                
+                // Update cart badge
+                const cartBadge = document.querySelector('.notification-badge');
+                let currentCount = parseInt(cartBadge.textContent);
+                cartBadge.textContent = currentCount + parseInt(quantity);
+                
+                // Change button text temporarily
+                const originalText = this.textContent;
+                this.textContent = 'Ditambahkan!';
+                this.style.backgroundColor = '#4caf50';
+                
+                // Reset button after 1 second
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.backgroundColor = '';
+                }, 1000);
+            });
+            
+            // Related product view buttons
+            const viewButtons = document.querySelectorAll('.btn-view');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // In a real application, this would navigate to the product detail page
+                    alert('Menuju ke halaman detail produk...');
+                });
+            });
+            
+            // Related product cart buttons
+            const cartButtons = document.querySelectorAll('.btn-cart');
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Show visual feedback
+                    this.innerHTML = '<i class="fas fa-check"></i>';
+                    this.style.backgroundColor = '#4caf50';
+                    this.style.color = 'white';
+                    
+                    // Reset button after 1 second
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-shopping-cart"></i>';
+                        this.style.backgroundColor = 'transparent';
+                        this.style.color = '#00bcd4';
+                    }, 1000);
+                    
+                    // Update cart badge
+                    const cartBadge = document.querySelector('.notification-badge');
+                    let currentCount = parseInt(cartBadge.textContent);
+                    cartBadge.textContent = currentCount + 1;
+                });
+            });
+            
+            // Navbar functionality (same as index.html)
+            const cartIcon = document.getElementById('cart-icon');
+            const paymentIcon = document.getElementById('payment-icon');
+            const profileBtn = document.getElementById('profile-btn');
+            
+            cartIcon.addEventListener('click', function() {
+                // In a real application, this would open the cart modal
+                alert('Menuju ke halaman keranjang...');
+            });
+            
+            paymentIcon.addEventListener('click', function() {
+                const paymentBadge = document.querySelector('.payment-badge');
+                alert('Anda memiliki ' + paymentBadge.textContent + ' pesanan yang belum dibayar');
+            });
+            
+            profileBtn.addEventListener('click', function() {
+                alert('Menuju ke halaman profil pengguna...');
+            });
+        });
+    </script>
+</body>
+</html>

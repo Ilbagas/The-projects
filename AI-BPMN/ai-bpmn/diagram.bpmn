@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+             targetNamespace="http://bpmn.io/schema/bpmn"
+             id="Definitions_Template">
+
+  <process id="Proc_Pemesanan" name="Pemesanan Makanan" isExecutable="true">
+    <laneSet id="LaneSet_1">
+      <lane id="Lane_Konsumen" name="Konsumen">
+        <flowNodeRef>StartEvent_1</flowNodeRef>
+        <flowNodeRef>Task_PilihMenu</flowNodeRef>
+      </lane>
+      <lane id="Lane_Kasir" name="Kasir">
+        <flowNodeRef>Gateway_1</flowNodeRef>
+        <flowNodeRef>Task_ProsesPembayaran</flowNodeRef>
+        <flowNodeRef>EndEvent_1</flowNodeRef>
+      </lane>
+    </laneSet>
+
+    
+    <startEvent id="StartEvent_1" name="Mulai Pemesanan"/>
+    <task id="Task_PilihMenu" name="Pilih Menu Makanan">
+      <extensionElements>
+        <documentation>Pilih menu makanan yang diinginkan</documentation>
+      </extensionElements>
+    </task>
+    <exclusiveGateway id="Gateway_1" name="Decision Pembayaran"/>
+    <task id="Task_ProsesPembayaran" name="Proses Pembayaran">
+      <extensionElements>
+        <documentation>Proses pembayaran makanan</documentation>
+      </extensionElements>
+    </task>
+    <endEvent id="EndEvent_1" name="Selesai Pemesanan"/>
+    <sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Task_PilihMenu"/>
+    <sequenceFlow id="Flow_2" sourceRef="Task_PilihMenu" targetRef="Gateway_1"/>
+    <sequenceFlow id="Flow_3a" sourceRef="Gateway_1" targetRef="Task_ProsesPembayaran"/>
+    <sequenceFlow id="Flow_3b" sourceRef="Gateway_1" targetRef="EndEvent_1"/>
+  </process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Template">
+    <bpmndi:BPMNPlane id="BPMNPlane_Template" bpmnElement="Proc_Pemesanan">
+
+      
+      <bpmndi:BPMNShape id="DI_StartEvent_1" bpmnElement="StartEvent_1">
+        <dc:Bounds x="120" y="160" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Task_PilihMenu" bpmnElement="Task_PilihMenu">
+        <dc:Bounds x="200" y="140" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Gateway_1" bpmnElement="Gateway_1" isMarkerVisible="true">
+        <dc:Bounds x="360" y="160" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Task_ProsesPembayaran" bpmnElement="Task_ProsesPembayaran">
+        <dc:Bounds x="460" y="100" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_EndEvent_1" bpmnElement="EndEvent_1">
+        <dc:Bounds x="640" y="140" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+
+      
+      <bpmndi:BPMNEdge id="DI_Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="156" y="178"/>
+        <di:waypoint x="200" y="180"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="320" y="180"/>
+        <di:waypoint x="360" y="185"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Edge_Flow_3a" bpmnElement="Flow_3a">
+        <di:waypoint x="410" y="185"/>
+        <di:waypoint x="460" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Edge_Flow_3b" bpmnElement="Flow_3b">
+        <di:waypoint x="410" y="210"/>
+        <di:waypoint x="460" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="580" y="140"/>
+        <di:waypoint x="640" y="158"/>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

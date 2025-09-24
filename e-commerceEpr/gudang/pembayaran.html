@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - TokoKu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00bcd4;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.02);
+        }
+        
+        .logo i {
+            margin-right: 8px;
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-icon {
+            position: relative;
+            color: #555;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .nav-icon:hover {
+            color: #00bcd4;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ffeb3b;
+            color: #333;
+            font-size: 10px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .payment-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #f44336;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-btn {
+            background: none;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .profile-btn:hover {
+            border-color: #00bcd4;
+            color: #00bcd4;
+            background-color: rgba(0, 188, 212, 0.05);
+        }
+        
+        .profile-btn i {
+            font-size: 18px;
+        }
+        
+        /* Payment Section */
+        .payment-section {
+            padding: 40px 0;
+        }
+        
+        .payment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .payment-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            color: #00bcd4;
+        }
+        
+        .order-summary {
+            margin-bottom: 25px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-item-name {
+            font-weight: 500;
+        }
+        
+        .order-item-price {
+            font-weight: 600;
+            color: #00bcd4;
+        }
+        
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .order-total-price {
+            color: #00bcd4;
+        }
+        
+        /* User Info Display */
+        .user-info {
+            margin-bottom: 25px;
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #00bcd4;
+            flex-shrink: 0;
+        }
+        
+        .info-content {
+            flex: 1;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .info-value {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .edit-info {
+            color: #00bcd4;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.3s;
+            margin-left: 10px;
+        }
+        
+        .edit-info:hover {
+            color: #0097a7;
+            text-decoration: underline;
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            margin-bottom: 25px;
+        }
+        
+        .payment-method-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-option {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: #00bcd4;
+            background-color: rgba(0, 188, 212, 0.05);
+        }
+        
+        .payment-option.active {
+            border-color: #00bcd4;
+            background-color: rgba(0, 188, 212, 0.1);
+        }
+        
+        .payment-option i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #00bcd4;
+        }
+        
+        .payment-option-name {
+            font-weight: 500;
+        }
+        
+        .payment-details {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+        }
+        
+        .payment-details.active {
+            display: block;
+        }
+        
+        .qris-container {
+            text-align: center;
+        }
+        
+        .qris-code {
+            width: 200px;
+            height: 200px;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .qris-instructions {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+        }
+        
+        .qris-instructions ol {
+            margin-left: 20px;
+        }
+        
+        .qris-instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .transfer-info {
+            margin-bottom: 20px;
+        }
+        
+        .bank-account {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .bank-logo {
+            width: 40px;
+            height: 40px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .bank-details {
+            flex: 1;
+        }
+        
+        .bank-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .account-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00bcd4;
+        }
+        
+        .account-name {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .copy-btn {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #0097a7;
+        }
+        
+        .proof-upload {
+            margin-top: 20px;
+        }
+        
+        .upload-label {
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: #00bcd4;
+            background-color: rgba(0, 188, 212, 0.05);
+        }
+        
+        .upload-icon {
+            font-size: 36px;
+            color: #00bcd4;
+            margin-bottom: 10px;
+        }
+        
+        .upload-text {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .upload-subtext {
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .uploaded-file {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #f0f0f0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .file-name {
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .remove-file {
+            color: #f44336;
+            cursor: pointer;
+        }
+        
+        .payment-actions {
+            margin-top: 30px;
+        }
+        
+        .btn-primary {
+            background-color: #ffeb3b;
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ffd600;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 235, 59, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #00bcd4;
+            border: 1px solid #00bcd4;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #00bcd4;
+            color: white;
+        }
+        
+        /* Timer */
+        .payment-timer {
+            background-color: #fff8e1;
+            border: 1px solid #ffeb3b;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .timer-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .timer-countdown {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f44336;
+        }
+        
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .success-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .success-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.3s;
+        }
+        
+        .success-modal.active .success-content {
+            transform: scale(1);
+        }
+        
+        .success-icon {
+            font-size: 64px;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+        
+        .success-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .success-message {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .success-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .success-btn:hover {
+            background-color: #45a049;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-content {
+                flex-wrap: wrap;
+            }
+            
+            .profile-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            
+            .profile-btn span {
+                display: none;
+            }
+            
+            .payment-options {
+                flex-direction: column;
+            }
+            
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .info-icon {
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-store"></i> TokoKu
+                </a>
+                
+                <div class="nav-icons">
+                    <div class="nav-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="nav-icon" id="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                        <span class="payment-badge">2</span>
+                    </div>
+                    <div class="nav-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <button class="profile-btn" id="profile-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Profil Saya</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Payment Section -->
+    <section class="payment-section">
+        <div class="container">
+            <div class="payment-container">
+                <!-- Order Summary -->
+                <div class="payment-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-shopping-bag"></i> Ringkasan Pesanan
+                    </h2>
+                    
+                    <div class="order-summary">
+                        <div class="order-item">
+                            <div class="order-item-name">Smartwatch Premium (Pro, Hitam, 42mm)</div>
+                            <div class="order-item-price">Rp 1.599.000</div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-item-name">Headphone Wireless Noise Cancelling</div>
+                            <div class="order-item-price">Rp 899.000</div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-item-name">Sepatu Sneakers Casual Premium</div>
+                            <div class="order-item-price">Rp 549.000</div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-item-name">Biaya Pengiriman</div>
+                            <div class="order-item-price">Rp 0</div>
+                        </div>
+                        <div class="order-total">
+                            <div>Total</div>
+                            <div class="order-total-price">Rp 3.047.000</div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="card-title">
+                        <i class="fas fa-user"></i> Informasi Pengirim
+                    </h2>
+                    
+                    <div class="user-info">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Nama Lengkap</div>
+                                <div class="info-value">Andi Pratama</div>
+                            </div>
+                            <a href="#" class="edit-info">Ubah</a>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Nomor Telepon</div>
+                                <div class="info-value">08123456789</div>
+                            </div>
+                            <a href="#" class="edit-info">Ubah</a>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Alamat Pengiriman</div>
+                                <div class="info-value">Jl. Merdeka No. 123, Jakarta Pusat, DKI Jakarta 10110</div>
+                            </div>
+                            <a href="#" class="edit-info">Ubah</a>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Catatan</div>
+                                <div class="info-value">-</div>
+                            </div>
+                            <a href="#" class="edit-info">Ubah</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Method -->
+                <div class="payment-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-credit-card"></i> Metode Pembayaran
+                    </h2>
+                    
+                    <div class="payment-timer">
+                        <div class="timer-title">Selesaikan pembayaran dalam</div>
+                        <div class="timer-countdown" id="timer">23:59:59</div>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method-title">Pilih Metode Pembayaran</div>
+                        
+                        <div class="payment-options">
+                            <div class="payment-option active" data-method="qris">
+                                <i class="fas fa-qrcode"></i>
+                                <div class="payment-option-name">QRIS</div>
+                            </div>
+                            <div class="payment-option" data-method="transfer">
+                                <i class="fas fa-university"></i>
+                                <div class="payment-option-name">Transfer Bank</div>
+                            </div>
+                        </div>
+                        
+                        <!-- QRIS Payment Details -->
+                        <div class="payment-details active" id="qris-details">
+                            <div class="qris-container">
+                                <div class="qris-code">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/QRIS_logo.svg/1200px-QRIS_logo.svg.png" alt="QRIS Code" width="180">
+                                </div>
+                                <div class="qris-instructions">
+                                    <p><strong>Cara pembayaran:</strong></p>
+                                    <ol>
+                                        <li>Scan kode QR di atas menggunakan aplikasi e-wallet atau mobile banking yang mendukung QRIS</li>
+                                        <li>Masukkan jumlah pembayaran sesuai total pesanan</li>
+                                        <li>Konfirmasi pembayaran</li>
+                                        <li>Simpan bukti pembayaran Anda</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Transfer Payment Details -->
+                        <div class="payment-details" id="transfer-details">
+                            <div class="transfer-info">
+                                <div class="bank-account">
+                                    <div class="bank-logo">BCA</div>
+                                    <div class="bank-details">
+                                        <div class="bank-name">Bank Central Asia</div>
+                                        <div class="account-number">1234 5678 9012</div>
+                                        <div class="account-name">a.n PT TokoKu Indonesia</div>
+                                    </div>
+                                    <button class="copy-btn" data-copy="1234 5678 9012">
+                                        <i class="fas fa-copy"></i> Salin
+                                    </button>
+                                </div>
+                                
+                                <div class="bank-account">
+                                    <div class="bank-logo" style="background-color: #e60012; color: white;">M</div>
+                                    <div class="bank-details">
+                                        <div class="bank-name">Bank Mandiri</div>
+                                        <div class="account-number">9876 5432 1098</div>
+                                        <div class="account-name">a.n PT TokoKu Indonesia</div>
+                                    </div>
+                                    <button class="copy-btn" data-copy="9876 5432 1098">
+                                        <i class="fas fa-copy"></i> Salin
+                                    </button>
+                                </div>
+                                
+                                <div class="bank-account">
+                                    <div class="bank-logo" style="background-color: #0066b3; color: white;">BNI</div>
+                                    <div class="bank-details">
+                                        <div class="bank-name">Bank Negara Indonesia</div>
+                                        <div class="account-number">5555 6666 7777</div>
+                                        <div class="account-name">a.n PT TokoKu Indonesia</div>
+                                    </div>
+                                    <button class="copy-btn" data-copy="5555 6666 7777">
+                                        <i class="fas fa-copy"></i> Salin
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="proof-upload">
+                                <label class="upload-label">Upload Bukti Transfer</label>
+                                <div class="upload-area" id="upload-area">
+                                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                    <div class="upload-text">Klik atau seret file ke sini</div>
+                                    <div class="upload-subtext">Format: JPG, PNG (Maks. 5MB)</div>
+                                    <input type="file" class="file-input" id="file-input" accept="image/*">
+                                </div>
+                                <div class="uploaded-file" id="uploaded-file" style="display: none;">
+                                    <span class="file-name" id="file-name"></span>
+                                    <i class="fas fa-times remove-file" id="remove-file"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-actions">
+                        <button class="btn-primary" id="confirm-payment">Konfirmasi Pembayaran</button>
+                        <a href="cart.html" class="btn-secondary">Kembali ke Keranjang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Success Modal -->
+    <div class="success-modal" id="success-modal">
+        <div class="success-content">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h3 class="success-title">Pembayaran Berhasil!</h3>
+            <p class="success-message">Terima kasih telah melakukan pembayaran. Pesanan Anda akan segera kami proses.</p>
+            <button class="success-btn" id="close-modal">Lihat Status Pesanan</button>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Payment method selection
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const qrisDetails = document.getElementById('qris-details');
+            const transferDetails = document.getElementById('transfer-details');
+            
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    paymentOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Show/hide payment details
+                    const method = this.getAttribute('data-method');
+                    if (method === 'qris') {
+                        qrisDetails.classList.add('active');
+                        transferDetails.classList.remove('active');
+                    } else {
+                        qrisDetails.classList.remove('active');
+                        transferDetails.classList.add('active');
+                    }
+                });
+            });
+            
+            // Copy account number
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const accountNumber = this.getAttribute('data-copy');
+                    
+                    // Copy to clipboard
+                    navigator.clipboard.writeText(accountNumber).then(() => {
+                        // Show feedback
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check"></i> Tersalin';
+                        
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                    });
+                });
+            });
+            
+            // File upload
+            const uploadArea = document.getElementById('upload-area');
+            const fileInput = document.getElementById('file-input');
+            const uploadedFile = document.getElementById('uploaded-file');
+            const fileName = document.getElementById('file-name');
+            const removeFile = document.getElementById('remove-file');
+            
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#00bcd4';
+                uploadArea.style.backgroundColor = 'rgba(0, 188, 212, 0.05)';
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = '#e0e0e0';
+                uploadArea.style.backgroundColor = '';
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#e0e0e0';
+                uploadArea.style.backgroundColor = '';
+                
+                if (e.dataTransfer.files.length) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+            
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files.length) {
+                    handleFile(fileInput.files[0]);
+                }
+            });
+            
+            function handleFile(file) {
+                // Check file type
+                if (!file.type.match('image.*')) {
+                    alert('Harap upload file gambar (JPG, PNG)');
+                    return;
+                }
+                
+                // Check file size (5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Ukuran file terlalu besar. Maksimal 5MB');
+                    return;
+                }
+                
+                // Show uploaded file
+                fileName.textContent = file.name;
+                uploadedFile.style.display = 'flex';
+                uploadArea.style.display = 'none';
+            }
+            
+            removeFile.addEventListener('click', () => {
+                fileInput.value = '';
+                uploadedFile.style.display = 'none';
+                uploadArea.style.display = 'block';
+            });
+            
+            // Confirm payment
+            const confirmBtn = document.getElementById('confirm-payment');
+            const successModal = document.getElementById('success-modal');
+            const closeModal = document.getElementById('close-modal');
+            
+            confirmBtn.addEventListener('click', function() {
+                // Check if file is uploaded for transfer method
+                const activeMethod = document.querySelector('.payment-option.active').getAttribute('data-method');
+                
+                if (activeMethod === 'transfer' && fileInput.files.length === 0) {
+                    alert('Harap upload bukti transfer terlebih dahulu');
+                    return;
+                }
+                
+                // Show success modal
+                successModal.classList.add('active');
+                
+                // Update payment badge
+                const paymentBadge = document.querySelector('.payment-badge');
+                let currentCount = parseInt(paymentBadge.textContent);
+                paymentBadge.textContent = currentCount - 1;
+                
+                // Update cart badge
+                const cartBadge = document.querySelector('.notification-badge');
+                let cartCount = parseInt(cartBadge.textContent);
+                cartBadge.textContent = cartCount - 3; // Assuming 3 items in cart
+            });
+            
+            closeModal.addEventListener('click', function() {
+                successModal.classList.remove('active');
+                // In a real application, this would redirect to order status page
+                window.location.href = 'order-status.html';
+            });
+            
+            // Timer countdown
+            function startTimer() {
+                const timerElement = document.getElementById('timer');
+                let time = 24 * 60 * 60; // 24 hours in seconds
+                
+                const interval = setInterval(() => {
+                    const hours = Math.floor(time / 3600);
+                    const minutes = Math.floor((time % 3600) / 60);
+                    const seconds = time % 60;
+                    
+                    timerElement.textContent = 
+                        `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    
+                    if (time <= 0) {
+                        clearInterval(interval);
+                        timerElement.textContent = "Waktu habis";
+                        confirmBtn.disabled = true;
+                        confirmBtn.textContent = "Waktu Pembayaran Habis";
+                        confirmBtn.style.backgroundColor = "#ccc";
+                    }
+                    
+                    time--;
+                }, 1000);
+            }
+            
+            startTimer();
+            
+            // Navbar functionality
+            const cartIcon = document.getElementById('cart-icon');
+            const paymentIcon = document.getElementById('payment-icon');
+            const profileBtn = document.getElementById('profile-btn');
+            
+            cartIcon.addEventListener('click', function() {
+                alert('Menuju ke halaman keranjang...');
+            });
+            
+            paymentIcon.addEventListener('click', function() {
+                alert('Anda memiliki ' + document.querySelector('.payment-badge').textContent + ' pesanan yang belum dibayar');
+            });
+            
+            profileBtn.addEventListener('click', function() {
+                alert('Menuju ke halaman profil pengguna...');
+            });
+            
+            // Edit info functionality
+            const editButtons = document.querySelectorAll('.edit-info');
+            editButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Fitur ubah informasi akan segera hadir!');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
